@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Follow-up Task Form</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Create Follow-up Task</h1>
+
+    <form id="taskForm" novalidate>
+
+        <label for="title">Task Title</label>
+        <input type="text" id="title">
+        <small id="titleError"></small>
+
+        <label for="dueDate">Due Date</label>
+        <input type="date" id="dueDate">
+        <small id="dueDateError"></small>
+
+        <label for="priority">Priority</label>
+        <select id="priority">
+            <option value="">Select Priority</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+        </select>
+        <small id="priorityError"></small>
+
+        <label for="notes">Notes</label>
+        <textarea id="notes" rows="4"></textarea>
+        <span id="notesCount">0 / 500</span>
+        <small id="notesError"></small>
+
+        <button type="submit">Submit</button>
+
+        <p id="success"></p>
+
+    </form>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
