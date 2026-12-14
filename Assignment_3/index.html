@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Follow-up Tasks</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>Follow-up Tasks</h1>
+
+    <h2>Add Task</h2>
+
+    <form id="taskForm">
+
+        <input type="text" id="title" placeholder="Task Title" required>
+
+        <input type="date" id="dueDate" required>
+
+        <select id="priority" required>
+            <option value="">Select Priority</option>
+            <option>High</option>
+            <option>Medium</option>
+            <option>Low</option>
+        </select>
+
+        <input type="text" id="assignedTo" placeholder="Assigned To" required>
+
+        <input type="text" id="relatedLead" placeholder="Related Lead" required>
+
+        <button type="submit">Add Task</button>
+
+    </form>
+
+    <h2>Task List</h2>
+
+    <select id="filter">
+        <option value="All">All Priorities</option>
+        <option>High</option>
+        <option>Medium</option>
+        <option>Low</option>
+    </select>
+
+    <button id="sort">Sort by Due Date</button>
+
+    <p id="count"></p>
+
+    <div class="table-container">
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Due Date</th>
+                    <th>Priority</th>
+                    <th>Assigned To</th>
+                    <th>Related Lead</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="taskList">
+
+            </tbody>
+        </table>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

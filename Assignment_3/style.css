@@ -1,0 +1,59 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+input, select, button {
+    padding: 10px;
+}
+
+button {
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th, td {
+    border: 1px solid gray;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: lightgray;
+}
+
+.done-btn {
+    background-color: green;
+    color: white;
+    border: none;
+}
+
+.delete-btn {
+    background-color: red;
+    color: white;
+    border: none;
+}
+
+.completed td {
+    text-decoration: line-through;
+    color: gray;
+}
+
+.completed td:last-child {
+    text-decoration: none;
+}
+
+.table-container {
+    overflow-x: auto;
+}
