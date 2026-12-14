@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Follow-up Tasks (Tailwind)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: '#0b2a4a', brand: '#1aa3e8', brandlight: '#d9effb' },
+                    fontFamily: { sans: ['Roboto', 'Arial', 'sans-serif'] }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-slate-50 text-gray-800 font-sans">
+
+    <header class="bg-navy text-white">
+        <div class="max-w-6xl mx-auto px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <a href="list.html" class="text-xl font-bold">Follow-up<span class="text-brand">Tasks</span></a>
+            <nav class="flex flex-wrap gap-1.5">
+                <a href="list.html" class="px-3 py-2 rounded-lg font-medium bg-white/10">Tasks</a>
+                <a href="form.html" class="px-3 py-2 rounded-lg font-medium text-slate-300 hover:bg-white/10 hover:text-white">New task</a>
+                <a href="detail.html" class="px-3 py-2 rounded-lg font-medium text-slate-300 hover:bg-white/10 hover:text-white">Task detail</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-5 py-6 sm:py-7">
+
+        <section class="flex flex-wrap items-center justify-between gap-3 mb-5">
+            <div>
+                <h1 class="text-2xl sm:text-3xl font-bold text-navy">Follow-up Tasks</h1>
+                <p class="text-gray-500 mt-1">Calls, emails and meetings to follow up with your leads</p>
+            </div>
+            <a href="form.html" class="inline-flex items-center px-5 py-2.5 rounded-lg bg-brand text-white font-medium hover:bg-navy transition">+ New task</a>
+        </section>
+
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+            <div class="bg-white border border-slate-200 rounded-xl p-4">
+                <p class="text-sm text-gray-500">Total tasks</p>
+                <p class="text-2xl font-bold text-navy">6</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-4">
+                <p class="text-sm text-gray-500">Pending</p>
+                <p class="text-2xl font-bold text-navy">3</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-4">
+                <p class="text-sm text-gray-500">Overdue</p>
+                <p class="text-2xl font-bold text-red-600">2</p>
+            </div>
+            <div class="bg-white border border-slate-200 rounded-xl p-4">
+                <p class="text-sm text-gray-500">Done</p>
+                <p class="text-2xl font-bold text-navy">1</p>
+            </div>
+        </section>
+
+        <form class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-4">
+            <div class="flex flex-col gap-1.5">
+                <label for="search" class="text-sm font-medium">Search</label>
+                <input type="search" id="search" placeholder="Search by title or lead" class="w-full px-3 py-2.5 border-2 border-slate-200 rounded-lg focus:outline-none focus:border-brand">
+            </div>
+            <div class="flex flex-col gap-1.5">
+                <label for="priority" class="text-sm font-medium">Priority</label>
+                <select id="priority" class="w-full px-3 py-2.5 border-2 border-slate-200 rounded-lg bg-white focus:outline-none focus:border-brand">
+                    <option value="all">All priorities</option>
+                    <option value="high">High</option>
+                    <option value="medium">Medium</option>
+                    <option value="low">Low</option>
+                </select>
+            </div>
+            <div class="flex flex-col gap-1.5">
+                <label for="sort" class="text-sm font-medium">Sort by</label>
+                <select id="sort" class="w-full px-3 py-2.5 border-2 border-slate-200 rounded-lg bg-white focus:outline-none focus:border-brand">
+                    <option value="asc">Due date (earliest first)</option>
+                    <option value="desc">Due date (latest first)</option>
+                    <option value="priority">Priority, then due date</option>
+                </select>
+            </div>
+        </form>
+
+        <div class="hidden md:block bg-white border border-slate-200 rounded-xl overflow-hidden">
+            <table class="w-full text-left">
+                <thead class="bg-brandlight text-navy text-sm">
+                    <tr>
+                        <th class="px-4 py-3.5 font-semibold">Title</th>
+                        <th class="px-4 py-3.5 font-semibold">Due date</th>
+                        <th class="px-4 py-3.5 font-semibold">Priority</th>
+                        <th class="px-4 py-3.5 font-semibold">Assigned to</th>
+                        <th class="px-4 py-3.5 font-semibold">Related lead</th>
+                        <th class="px-4 py-3.5 font-semibold">Status</th>
+                        <th class="px-4 py-3.5 font-semibold">Actions</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200 text-[15px]">
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3.5"><a href="detail.html" class="font-medium text-navy hover:text-brand">Call back about pricing</a></td>
+                        <td class="px-4 py-3.5">8 Dec 2026</td>
+                        <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-600">High</span></td>
+                        <td class="px-4 py-3.5">Riya Sharma</td>
+                        <td class="px-4 py-3.5">Acme Pvt Ltd</td>
+                        <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-600">Overdue</span></td>
+                        <td class="px-4 py-3.5">
+                            <div class="flex gap-2">
+                                <a href="detail.html" class="px-3 py-1.5 text-sm rounded-lg border-2 border-brand text-brand hover:bg-brand hover:text-white">View</a>
+                                <a href="form.html" class="px-3 py-1.5 text-sm rounded-lg border-2 border-brand text-brand hover:bg-brand hover:text-white">Edit</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3.5"><a href="detail.html" class="font-medium text-navy hover:text-brand">Check payment status</a></td>
+                        <td class="px-4 py-3.5">9 Dec 2026</td>
+                        <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Low</span></td>
+                        <td class="px-4 py-3.5">Sara Khan</td>
+                        <td class="px-4 py-3.5">Acme Pvt Ltd</td>
+                        <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-600">Overdue</span></td>
+                        <td class="px-4 py-3.5">
+                            <div class="flex gap-2">
+                                <a href="detail.html" class="px-3 py-1.5 text-sm rounded-lg border-2 border-brand text-brand hover:bg-brand hover:text-white">View</a>
+                                <a href="form.html" class="px-3 py-1.5 text-sm rounded-lg border-2 border-brand text-brand hover:bg-brand hover:text-white">Edit</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3.5"><a href="detail.html" class="font-medium text-navy hover:text-brand">Send product demo link</a></td>
+                        <td class="px-4 py-3.5">11 Dec 2026</td>
+                        <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">Medium</span></td>
+                        <td class="px-4 py-3.5">Amit Patel</td>
+                        <td class="px-4 py-3.5">BlueSky Traders</td>
+                        <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-brandlight text-navy">Pending</span></td>
+                        <td class="px-4 py-3.5">
+                            <div class="flex gap-2">
+                                <a href="detail.html" class="px-3 py-1.5 text-sm rounded-lg border-2 border-brand text-brand hover:bg-brand hover:text-white">View</a>
+                                <a href="form.html" class="px-3 py-1.5 text-sm rounded-lg border-2 border-brand text-brand hover:bg-brand hover:text-white">Edit</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3.5"><a href="detail.html" class="font-medium text-navy hover:text-brand">Follow up on proposal</a></td>
+                        <td class="px-4 py-3.5">12 Dec 2026</td>
+                        <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-600">High</span></td>
+                        <td class="px-4 py-3.5">Sara Khan</td>
+                        <td class="px-4 py-3.5">Nova Retail</td>
+                        <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-brandlight text-navy">Pending</span></td>
+                        <td class="px-4 py-3.5">
+                            <div class="flex gap-2">
+                                <a href="detail.html" class="px-3 py-1.5 text-sm rounded-lg border-2 border-brand text-brand hover:bg-brand hover:text-white">View</a>
+                                <a href="form.html" class="px-3 py-1.5 text-sm rounded-lg border-2 border-brand text-brand hover:bg-brand hover:text-white">Edit</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50">
+                        <td class="px-4 py-3.5"><a href="detail.html" class="font-medium text-navy hover:text-brand">Share onboarding documents</a></td>
+                        <td class="px-4 py-3.5">15 Dec 2026</td>
+                        <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Low</span></td>
+                        <td class="px-4 py-3.5">Riya Sharma</td>
+                        <td class="px-4 py-3.5">Greenleaf Foods</td>
+                        <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-brandlight text-navy">Pending</span></td>
+                        <td class="px-4 py-3.5">
+                            <div class="flex gap-2">
+                                <a href="detail.html" class="px-3 py-1.5 text-sm rounded-lg border-2 border-brand text-brand hover:bg-brand hover:text-white">View</a>
+                                <a href="form.html" class="px-3 py-1.5 text-sm rounded-lg border-2 border-brand text-brand hover:bg-brand hover:text-white">Edit</a>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="hover:bg-slate-50 text-gray-400">
+                        <td class="px-4 py-3.5"><a href="detail.html" class="font-medium line-through text-gray-400">Confirm meeting time</a></td>
+                        <td class="px-4 py-3.5">5 Dec 2026</td>
+                        <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">Medium</span></td>
+                        <td class="px-4 py-3.5">Amit Patel</td>
+                        <td class="px-4 py-3.5">Orbit Logistics</td>
+                        <td class="px-4 py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Done</span></td>
+                        <td class="px-4 py-3.5">
+                            <div class="flex gap-2">
+                                <a href="detail.html" class="px-3 py-1.5 text-sm rounded-lg border-2 border-brand text-brand hover:bg-brand hover:text-white">View</a>
+                                <a href="form.html" class="px-3 py-1.5 text-sm rounded-lg border-2 border-brand text-brand hover:bg-brand hover:text-white">Edit</a>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <ul class="md:hidden flex flex-col gap-3">
+            <li class="bg-white border border-slate-200 rounded-xl p-4">
+                <div class="flex justify-between items-start gap-3">
+                    <a href="detail.html" class="font-medium text-navy">Call back about pricing</a>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-600">Overdue</span>
+                </div>
+                <p class="text-sm text-gray-500 mt-1">Acme Pvt Ltd · Riya Sharma</p>
+                <div class="flex justify-between items-center mt-3">
+                    <span class="text-sm">Due 8 Dec 2026</span>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-600">High</span>
+                </div>
+            </li>
+            <li class="bg-white border border-slate-200 rounded-xl p-4">
+                <div class="flex justify-between items-start gap-3">
+                    <a href="detail.html" class="font-medium text-navy">Check payment status</a>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-600">Overdue</span>
+                </div>
+                <p class="text-sm text-gray-500 mt-1">Acme Pvt Ltd · Sara Khan</p>
+                <div class="flex justify-between items-center mt-3">
+                    <span class="text-sm">Due 9 Dec 2026</span>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Low</span>
+                </div>
+            </li>
+            <li class="bg-white border border-slate-200 rounded-xl p-4">
+                <div class="flex justify-between items-start gap-3">
+                    <a href="detail.html" class="font-medium text-navy">Send product demo link</a>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-brandlight text-navy">Pending</span>
+                </div>
+                <p class="text-sm text-gray-500 mt-1">BlueSky Traders · Amit Patel</p>
+                <div class="flex justify-between items-center mt-3">
+                    <span class="text-sm">Due 11 Dec 2026</span>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">Medium</span>
+                </div>
+            </li>
+            <li class="bg-white border border-slate-200 rounded-xl p-4">
+                <div class="flex justify-between items-start gap-3">
+                    <a href="detail.html" class="font-medium text-navy">Follow up on proposal</a>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-brandlight text-navy">Pending</span>
+                </div>
+                <p class="text-sm text-gray-500 mt-1">Nova Retail · Sara Khan</p>
+                <div class="flex justify-between items-center mt-3">
+                    <span class="text-sm">Due 12 Dec 2026</span>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-600">High</span>
+                </div>
+            </li>
+            <li class="bg-white border border-slate-200 rounded-xl p-4">
+                <div class="flex justify-between items-start gap-3">
+                    <a href="detail.html" class="font-medium text-navy">Share onboarding documents</a>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-brandlight text-navy">Pending</span>
+                </div>
+                <p class="text-sm text-gray-500 mt-1">Greenleaf Foods · Riya Sharma</p>
+                <div class="flex justify-between items-center mt-3">
+                    <span class="text-sm">Due 15 Dec 2026</span>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Low</span>
+                </div>
+            </li>
+            <li class="bg-white border border-slate-200 rounded-xl p-4 text-gray-400">
+                <div class="flex justify-between items-start gap-3">
+                    <a href="detail.html" class="font-medium line-through">Confirm meeting time</a>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">Done</span>
+                </div>
+                <p class="text-sm mt-1">Orbit Logistics · Amit Patel</p>
+                <div class="flex justify-between items-center mt-3">
+                    <span class="text-sm">Due 5 Dec 2026</span>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700">Medium</span>
+                </div>
+            </li>
+        </ul>
+
+    </main>
+
+    <footer class="text-center text-sm text-gray-500 py-6">Follow-up Tasks · Static screen (Tailwind)</footer>
+
+</body>
+</html>

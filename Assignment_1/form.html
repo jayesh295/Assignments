@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Follow-up Task (Tailwind)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: { navy: '#0b2a4a', brand: '#1aa3e8', brandlight: '#d9effb' },
+                    fontFamily: { sans: ['Roboto', 'Arial', 'sans-serif'] }
+                }
+            }
+        };
+    </script>
+</head>
+<body class="bg-slate-50 text-gray-800 font-sans">
+
+    <header class="bg-navy text-white">
+        <div class="max-w-6xl mx-auto px-5 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <a href="list.html" class="text-xl font-bold">Follow-up<span class="text-brand">Tasks</span></a>
+            <nav class="flex flex-wrap gap-1.5">
+                <a href="list.html" class="px-3 py-2 rounded-lg font-medium text-slate-300 hover:bg-white/10 hover:text-white">Tasks</a>
+                <a href="form.html" class="px-3 py-2 rounded-lg font-medium bg-white/10">New task</a>
+                <a href="detail.html" class="px-3 py-2 rounded-lg font-medium text-slate-300 hover:bg-white/10 hover:text-white">Task detail</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="max-w-3xl mx-auto px-4 sm:px-5 py-6 sm:py-7">
+
+        <a href="list.html" class="inline-block mb-3 font-medium text-brand">← Back to tasks</a>
+
+        <section class="mb-5">
+            <h1 class="text-2xl sm:text-3xl font-bold text-navy">New follow-up task</h1>
+            <p class="text-gray-500 mt-1">Fields marked <span class="text-red-600">*</span> are required</p>
+        </section>
+
+        <form action="list.html" method="get" class="bg-white border border-slate-200 rounded-xl p-5 sm:p-6 shadow-sm">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <div class="md:col-span-2 flex flex-col gap-1.5">
+                    <label for="title" class="text-sm font-medium">Title <span class="text-red-600">*</span></label>
+                    <input type="text" id="title" name="title" placeholder="Call back about pricing" class="w-full px-3 py-2.5 border-2 border-slate-200 rounded-lg focus:outline-none focus:border-brand">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                    <label for="dueDate" class="text-sm font-medium">Due date <span class="text-red-600">*</span></label>
+                    <input type="date" id="dueDate" name="dueDate" class="w-full px-3 py-2.5 border-2 border-slate-200 rounded-lg focus:outline-none focus:border-brand">
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                    <label for="priority" class="text-sm font-medium">Priority <span class="text-red-600">*</span></label>
+                    <select id="priority" name="priority" class="w-full px-3 py-2.5 border-2 border-slate-200 rounded-lg bg-white focus:outline-none focus:border-brand">
+                        <option value="">Select priority</option>
+                        <option value="high">High</option>
+                        <option value="medium">Medium</option>
+                        <option value="low">Low</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                    <label for="assignedTo" class="text-sm font-medium">Assigned to <span class="text-red-600">*</span></label>
+                    <select id="assignedTo" name="assignedTo" class="w-full px-3 py-2.5 border-2 border-slate-200 rounded-lg bg-white focus:outline-none focus:border-brand">
+                        <option value="">Select a person</option>
+                        <option>Riya Sharma</option>
+                        <option>Amit Patel</option>
+                        <option>Sara Khan</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col gap-1.5">
+                    <label for="relatedLead" class="text-sm font-medium">Related lead <span class="text-red-600">*</span></label>
+                    <select id="relatedLead" name="relatedLead" class="w-full px-3 py-2.5 border-2 border-slate-200 rounded-lg bg-white focus:outline-none focus:border-brand">
+                        <option value="">Select a lead</option>
+                        <option>Acme Pvt Ltd</option>
+                        <option>BlueSky Traders</option>
+                        <option>Nova Retail</option>
+                        <option>Greenleaf Foods</option>
+                        <option>Orbit Logistics</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-2 flex flex-col gap-1.5">
+                    <label for="notes" class="text-sm font-medium">Notes</label>
+                    <textarea id="notes" name="notes" rows="4" placeholder="Anything to remember for this follow-up" class="w-full px-3 py-2.5 border-2 border-slate-200 rounded-lg focus:outline-none focus:border-brand"></textarea>
+                </div>
+            </div>
+
+            <div class="flex flex-col-reverse sm:flex-row sm:justify-end gap-3 mt-6">
+                <a href="list.html" class="text-center px-5 py-2.5 rounded-lg border-2 border-brand text-brand font-medium hover:bg-brand hover:text-white">Cancel</a>
+                <button type="submit" class="px-5 py-2.5 rounded-lg bg-brand text-white font-medium hover:bg-navy transition">Save task</button>
+            </div>
+        </form>
+
+    </main>
+
+    <footer class="text-center text-sm text-gray-500 py-6">Follow-up Tasks · Static screen (Tailwind)</footer>
+
+</body>
+</html>
